@@ -11,18 +11,14 @@ module uart_rx
     output reg  rx_done_tick   // Bandera (pulso de 1 ciclo) de dato completo
 );
 
-    // -------------------------------------------------------------------------
-    // Definición de Estados FMS con Codificación One-Hot
-    // -------------------------------------------------------------------------
+    //Estados
     localparam [3:0]
         IDLE  = 4'b0001,
         START = 4'b0010,
         DATA  = 4'b0100,
         STOP  = 4'b1000;
 
-    // -------------------------------------------------------------------------
-    // Declaración de Registros de Estado y Contadores
-    // -------------------------------------------------------------------------
+    // Registros de estado y contadores
     reg [3:0] state_reg, state_next;
     reg [3:0] s_reg, s_next;       // Contador de ticks para muestreo (0 a 15)
     reg [2:0] n_reg, n_next;       // Contador de bits recibidos (0 a 7)
@@ -84,7 +80,6 @@ module uart_rx
                         s_next = 0;
                         
                         // Shift Register: Entra el bit muestreado, desplazando a la derecha
-                        // (El estándar UART transmite LSB primero)
                         b_next = {rx_in, b_reg[DBIT-1:1]};
                         
                         if (n_reg == (DBIT-1)) begin // Si ya leímos todos los bits

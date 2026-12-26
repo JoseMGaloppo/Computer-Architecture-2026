@@ -54,9 +54,6 @@ module alu_tx_interface
         end
     end
 
-    // -------------------------------------------------------------------------
-    // 3. Lógica de Salida
-    // -------------------------------------------------------------------------
     assign tx_data       = tx_data_reg;
     assign tx_start_tick = tx_start_reg;
 
