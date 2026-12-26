@@ -1,0 +1,77 @@
+# =====================================================================
+# Se versiona:    fuentes (.v .sv .vh), constraints (.xdc), proyectos (.xpr),
+#                 IP cores (.xci), scripts (.tcl .py), programas (.s) y docs.
+# No se versiona: todo lo que Vivado vuelve a generar a partir de eso.
+# =====================================================================
+
+# --- Vivado: carpetas generadas por el proyecto ----------------------
+*.cache/
+*.hw/
+*.gen/
+*.runs/
+*.sim/
+*.ip_user_files/
+.Xil/
+xsim.dir/
+
+# Checkpoints de sintesis incremental
+**/*.srcs/utils_1/
+
+# --- Vivado: archivos generados sueltos ------------------------------
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.wcfg.bak
+*.dcp
+*.rpt
+*.rpx
+*.vdi
+*.vds
+*.bit
+*.bin
+*.ltx
+*.mmi
+*.xsa
+usage_statistics_webtalk.*
+webtalk*
+xvlog.*
+xelab.*
+xsim.ini
+xsim_*.backup.*
+
+# --- Otros simuladores -----------------------------------------------
+*.vcd
+*.fst
+*.vvp
+
+# --- IP cores: se versiona solo el .xci ------------------------------
+**/ip/**/*.dcp
+**/ip/**/*_sim_netlist.*
+**/ip/**/*_stub.*
+**/ip/**/*.xml
+**/ip/**/doc/
+**/ip/**/sim/
+**/ip/**/synth/
+
+# --- Python ----------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Backups y comprimidos -------------------------------------------
+*.zip
+*.rar
+*.7z
+*.bak
+*~
+
+# --- Sistema operativo / editores ------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
