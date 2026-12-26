@@ -23,9 +23,6 @@ module uart_tx
         DATA  = 4'b0100,
         STOP  = 4'b1000;
 
-    // -------------------------------------------------------------------------
-    // Declaración de Registros de Estado y Contadores
-    // -------------------------------------------------------------------------
     reg [3:0] state_reg, state_next;
     reg [3:0] s_reg, s_next;       // Contador de ticks para duración del bit (0 a 15)
     reg [2:0] n_reg, n_next;       // Contador de bits transmitidos (0 a 7)
@@ -125,9 +122,6 @@ module uart_tx
         endcase
     end
 
-    // -------------------------------------------------------------------------
-    // 3. Lógica de Salida Continua
-    // -------------------------------------------------------------------------
     always @(*) begin
         tx_out = tx_reg;
     end

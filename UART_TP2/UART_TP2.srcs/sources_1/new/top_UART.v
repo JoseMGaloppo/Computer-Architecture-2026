@@ -7,10 +7,11 @@ module uart_alu_system_top
     parameter DBIT = 8             // Ancho de palabra de datos (A, B y Result)
 )
 (
-    input  wire clk,         // Reloj maestro del sistema
-    input  wire reset,       // Reset asincrónico (activo en alto)
-    input  wire rx_pin,      // Pin de entrada serial (RX)
-    output wire tx_pin       // Pin de salida serial (TX)
+    input  wire            clk,         // Reloj maestro del sistema
+    input  wire            reset,       // Reset asincrónico (activo en alto)
+    input  wire            rx_pin,      // Pin de entrada serial (RX)
+    output wire            tx_pin,      // Pin de salida serial (TX)
+    output wire [DBIT-1:0] led          // LEDs: último resultado de la ALU (led[0] = LSB)
 );
 
     // =========================================================================
@@ -37,6 +38,9 @@ module uart_alu_system_top
     wire [DBIT-1:0] tx_data_wire;
     wire            tx_start_wire;
     wire            tx_done_wire;
+
+    // Registro que retiene el último resultado para mostrarlo en los LEDs
+    reg  [DBIT-1:0] led_reg;
 
     // =========================================================================
     // 3. Instanciación de Módulos (Structural Modeling)
@@ -108,5 +112,17 @@ module uart_alu_system_top
         .tx_out(tx_pin),
         .tx_done_tick(tx_done_wire)
     );
+
+    // =========================================================================
+    // 4. Salida a LEDs: se captura el resultado al terminar cada cálculo
+    // =========================================================================
+    always @(posedge clk or posedge reset) begin
+        if (reset)
+            led_reg <= {DBIT{1'b0}};
+        else if (calc_done_wire)
+            led_reg <= alu_result_wire;
+    end
+
+    assign led = led_reg;
 
 endmodule

@@ -85,9 +85,6 @@ module rx_alu_interface
         end
     end
 
-    // -------------------------------------------------------------------------
-    // 3. Salidas hacia la ALU
-    // -------------------------------------------------------------------------
     assign alu_a  = reg_a;
     assign alu_b  = reg_b;
     assign alu_op = reg_op;
